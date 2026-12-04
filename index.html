@@ -35,10 +35,12 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 {
   var URL_APP='https://script.google.com/macros/s/AKfycbyJ0PyogQZccp6qx3ojLadLcnePVS_BcHcK7sy8wT-cKtIU1IelP-Nyg5J_awSDhqyEbQ/exec';
   var f=document.getElementById('app'), sp=document.getElementById('splash'), off=document.getElementById('off');
+  // Her telefona bir kez rastgele numara verilir; ziyaretçi sayacı aynı telefonu günde 1 sayar.
+  function vid(){ try{ var v=localStorage.getItem('aidatZ'); if(!v){ v=Math.random().toString(36).slice(2,10); localStorage.setItem('aidatZ',v); } return v; }catch(e){ return ''; } }
   function load(){
     if(!navigator.onLine){ off.style.display='flex'; return; }
     off.style.display='none'; sp.classList.remove('gone');
-    f.src=URL_APP+'?t='+Date.now();
+    f.src=URL_APP+'?t='+Date.now()+'&v='+vid();
   }
   f.addEventListener('load',function(){ if(f.src) setTimeout(function(){ sp.classList.add('gone'); },300); });
   setTimeout(function(){ sp.classList.add('gone'); },12000);
